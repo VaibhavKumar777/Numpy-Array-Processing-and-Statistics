@@ -1,5 +1,6 @@
 import numpy as np
 
+
 data = np.loadtxt("students.csv",delimiter=",")
 
 def basic_info():
@@ -21,5 +22,48 @@ def statistics():
 def filtering(user):
     print(f"Here is the masked dataset {data[data>user]}\n")
 
-def slicing():
-    
+def slicing(user):
+    print("____Welcome to Slicing____\n")
+    if user==1:
+        try:
+            row = int(input("Enter the row you need: "))
+            print(f"Here is the sliced dataset {data[row]}\n")
+        except:
+            print("Please enter Integer only\n")
+    elif user==2:
+        try:
+            col = int(input("Enter the column you need: "))
+            print(f"Here is the sliced dataset {data[:,col]}\n")
+        except:
+            print("Please enter Integer only\n")
+    elif user==3:
+            try:
+                row1 = int(input("Enter the starting range you need: "))
+                row2 = int(input("Enter the ending index of range you need: "))
+                print(f"Here is the sliced dataset {data[row1:row2]}\n")
+            except:
+                print("Please enter Integer only\n")
+    elif user==4:
+            try:
+                col1 = int(input("Enter the starting range you need: "))
+                col2 = int(input("Enter the ending index you need: "))
+                print(f"Here is the sliced dataset {data[:,col1:col2]}\n")
+            except:
+                print("Please enter Integer only\n")
+    elif user==5:
+         return
+    else:
+         print("Please only type a number between 1-5\n")
+
+def transform(user):
+     print("____Welcome to Transformation____\n")
+     if user==1:
+                 print(f"Here is the Transposed dataset {data.T}\n")
+     elif user==2:
+             print(f"Here is the Reshaped dataset {data.reshape(3,2)}\n")
+     elif user==3:
+            print(f"Here is the flatten dataset {data.flatten}\n")
+     elif user==4:
+              return
+     else:
+              print("Please only type a number between 1-4\n")
