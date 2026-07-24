@@ -1,7 +1,8 @@
 import numpy as np
-
-
-data = np.loadtxt("students.csv",delimiter=",")
+data = np.array([])
+def load_data(text):
+    global data
+    data = np.loadtxt(text,delimiter=",")
 
 def basic_info():
     print("____Basic Information Center____\n")
@@ -28,27 +29,27 @@ def slicing(user):
         try:
             row = int(input("Enter the row you need: "))
             print(f"Here is the sliced dataset {data[row]}\n")
-        except:
+        except ValueError:
             print("Please enter Integer only\n")
     elif user==2:
         try:
             col = int(input("Enter the column you need: "))
             print(f"Here is the sliced dataset {data[:,col]}\n")
-        except:
+        except ValueError:
             print("Please enter Integer only\n")
     elif user==3:
             try:
                 row1 = int(input("Enter the starting range you need: "))
                 row2 = int(input("Enter the ending index of range you need: "))
                 print(f"Here is the sliced dataset {data[row1:row2]}\n")
-            except:
+            except ValueError:
                 print("Please enter Integer only\n")
     elif user==4:
             try:
                 col1 = int(input("Enter the starting range you need: "))
                 col2 = int(input("Enter the ending index you need: "))
                 print(f"Here is the sliced dataset {data[:,col1:col2]}\n")
-            except:
+            except ValueError:
                 print("Please enter Integer only\n")
     elif user==5:
          return
@@ -60,9 +61,14 @@ def transform(user):
      if user==1:
                  print(f"Here is the Transposed dataset {data.T}\n")
      elif user==2:
-             print(f"Here is the Reshaped dataset {data.reshape(3,2)}\n")
+             try:
+                nrow = int(input("Please enter the reshaped row index: "))
+                ncol = int(input("Please enter the reshaped col index: "))
+                print(f"Here is the Reshaped dataset {data.reshape((nrow,ncol))}\n")
+             except ValueError:
+                print("Please enter Integer Value only\n")
      elif user==3:
-            print(f"Here is the flatten dataset {data.flatten}\n")
+            print(f"Here is the flatten dataset {data.flatten()}\n")
      elif user==4:
               return
      else:

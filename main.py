@@ -3,6 +3,9 @@ import process
 while True:
     print("=====Array Processing and Stats====\n")
     print()
+    print("Please load the dataset first\n")
+    data = input("Please enter the dataset name with extension: ")
+    process.load_data(data)
     try:
         user = int(input("Please choose\n" \
         "1. Display Basic Information\n" \
@@ -19,7 +22,7 @@ while True:
             try:
                 fil = int(input("Enter the number you wanna mask: "))
                 process.filtering(fil)
-            except:
+            except ValueError:
                 print("Please enter a integer only")
         elif user==4:
             try:
@@ -30,7 +33,7 @@ while True:
                 "4. Column Range\n" \
                 "5. Back\n"))
                 process.slicing(fil)
-            except:
+            except ValueError:
                 print("Please Enter a integer only\n")
         elif user==5:
                     try:
@@ -40,12 +43,12 @@ while True:
                         "3. Flatten\n" \
                         "4. Back\n"))
                         process.transform(fil)
-                    except:
+                    except ValueError:
                         print("Please Enter a integer only\n")
         elif user==6:
              print("Thanks for using\n")
              break
         else:
              print("Please enter a number between 1-6 only\n")
-    except:
+    except ValueError:
         print("Please Enter a integer only\n")
